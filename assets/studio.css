@@ -88,3 +88,17 @@ figcaption { margin-top: .45rem; color: var(--muted); }
   .hero,.cards { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+.page-intro { padding-block: clamp(2.4rem,6vw,4.8rem) 1.2rem; }
+.portfolio-grid { margin-top: 1rem; }
+.project-caption { margin: 0; padding: .4rem 1rem; border-bottom: 1px solid var(--line); font-size: .82rem; }
+.studio-tool { display: grid; grid-template-columns: 1.2fr 1fr; align-items: stretch; }
+.tool-graphic { position: relative; min-height: 230px; display: grid; place-content: center; gap: 1.25rem; background: radial-gradient(ellipse at center,#21463e,#0b1823 75%); }
+.tool-sheet { width: 146px; height: 114px; border: 1px solid #adf2dc; outline: 1px dashed #69ad9d; outline-offset: 7px; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding: 9px; transform: rotate(-9deg); }
+.tool-sheet i { background: #81d9ba38; border: 1px solid #81d9ba; border-radius: 3px; }
+.tool-swatches { display: flex; gap: .3rem; justify-content: center; }
+.tool-swatches i { width: 20px; height: 20px; border-radius: 50%; background: #61d8d3; }
+.tool-swatches i:nth-child(2) { background: #e783b3; }
+.tool-swatches i:nth-child(3) { background: #f1c775; }
+.tool-swatches i:nth-child(4) { background: #8894a2; }
+@media (max-width: 890px) { nav { order: 3; width: 100%; } }
+@media (max-width: 640px) { .studio-tool { grid-template-columns: 1fr; } }
