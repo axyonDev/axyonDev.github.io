@@ -15,17 +15,21 @@
   function displayLanguage(code) {
     if (!Object.hasOwn(translations, code)) code = 'tr';
     const strings = translations[code];
+    const phrase = key => strings[key] ?? translations.tr?.[key];
     root.lang = code;
     root.dir = code === 'ar' ? 'rtl' : 'ltr';
     language.value = code;
     document.querySelectorAll('[data-copy]').forEach(el => {
-      el.textContent = strings[el.dataset.copy];
+      const value = phrase(el.dataset.copy);
+      if (typeof value === 'string' && value.trim()) el.textContent = value;
     });
     document.querySelectorAll('[data-alt]').forEach(el => {
-      el.alt = strings[el.dataset.alt];
+      const value = phrase(el.dataset.alt);
+      if (typeof value === 'string' && value.trim()) el.alt = value;
     });
     document.querySelectorAll('[data-label]').forEach(el => {
-      el.setAttribute('aria-label', strings[el.dataset.label]);
+      const value = phrase(el.dataset.label);
+      if (typeof value === 'string' && value.trim()) el.setAttribute('aria-label', value);
     });
     const legalLanguage = ['tr', 'en', 'ar'].includes(code) ? code : 'en';
     document.querySelectorAll('[data-legal-lang]').forEach(el => {
