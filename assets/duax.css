@@ -1,0 +1,26 @@
+.duax-flow { min-width: 0; max-width: 760px; }
+.duax-guide { color: var(--muted); margin: 0 0 1.5rem; font-size: .9rem; }
+.duax-section { margin-block: 0 2.8rem; scroll-margin-top: 1rem; }
+.duax-section h2 { margin-bottom: 1rem; font-family: Georgia, serif; letter-spacing: -.02em; }
+.duax-voice { margin-block: 1.45rem; padding-inline: .25rem; font-size: clamp(1.03rem, 2vw, 1.17rem); line-height: 1.85; }
+.duax-verse {
+  margin-block: .9rem;
+  padding: clamp(.85rem, 2.5vw, 1.3rem);
+  border: 1px solid var(--dua-edge);
+  border-inline-start: 3px solid var(--dua-accent);
+  border-radius: 12px;
+  background: var(--surface);
+  scroll-margin-top: 1rem;
+}
+.duax-verse figcaption { margin: 0; color: var(--dua-accent); font-weight: 650; font-size: .9rem; }
+.duax-verse figcaption a { margin-inline-start: .25em; }
+.duax-verse blockquote { margin: 0; }
+.duax-verse .dua-arabic { margin-block: .7rem; }
+.duax-meaning { color: var(--text); }
+.duax-verse details { margin-top: .55rem; color: var(--muted); font-size: .9rem; }
+.duax-verse summary { cursor: pointer; width: fit-content; }
+.duax-verse details p { margin-top: .3rem; }
+@media print {
+  .duax-verse { break-inside: avoid; }
+  .duax-guide { display: none; }
+}
