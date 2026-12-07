@@ -24,3 +24,11 @@
   .duax-verse { break-inside: avoid; }
   .duax-guide { display: none; }
 }
+.duax-continuous {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--dua-edge);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.duax-continuous-text { font-size: clamp(1.04rem, 2.2vw, 1.2rem); line-height: 1.9; }
+.duax-continuous-text q { color: var(--dua-accent); }
