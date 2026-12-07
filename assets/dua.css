@@ -1,0 +1,72 @@
+.dua-page {
+  --dua-accent: #765226;
+  --dua-panel: #fbf7ed;
+  --dua-edge: #e1d7be;
+  --dua-tone: #d8c494;
+}
+[data-studio-theme="dark"] .dua-page {
+  --dua-accent: #e7c78e;
+  --dua-panel: #192923;
+  --dua-edge: #405646;
+  --dua-tone: #826948;
+}
+.dua-wrap { padding-block: 0 4.5rem; }
+.dua-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.3rem, 7vw, 5rem) clamp(1.2rem, 5vw, 3.2rem);
+  margin-block: clamp(1rem, 3vw, 2rem) 1.65rem;
+  border: 1px solid var(--dua-edge);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 100% 100%, var(--dua-tone), transparent 42%),
+    var(--dua-panel);
+}
+.dua-hero h1 { font-family: Georgia, serif; letter-spacing: -.035em; }
+.dua-hero .lead { margin-bottom: 0; }
+.dua-eyebrow {
+  color: var(--dua-accent);
+  letter-spacing: .12em;
+  font-size: .76rem;
+  font-weight: 800;
+  margin-bottom: .55rem;
+}
+.dua-layout { display: grid; grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr); gap: 1.3rem; align-items: start; }
+.dua-index { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.dua-index nav { display: block; }
+.dua-index h2 { font-size: 1.15rem; }
+.dua-index ol { display: grid; gap: .18rem; padding-inline-start: 1.4rem; margin-block: .6rem 0; }
+.dua-index li { padding-inline-start: .15rem; }
+.dua-index a { display: block; padding: .19rem .2rem; font-size: .9rem; }
+.dua-card, .dua-search { padding: clamp(1rem, 3vw, 1.55rem); background: var(--surface); border: 1px solid var(--line); border-radius: 15px; margin-bottom: 1.05rem; }
+.dua-card { scroll-margin-top: 1rem; }
+.dua-card:target { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
+.dua-card h2 { font-size: clamp(1.2rem, 2.7vw, 1.62rem); }
+.dua-arabic {
+  color: var(--text);
+  background: var(--dua-panel);
+  border: 1px solid var(--dua-edge);
+  border-radius: 12px;
+  margin-block: .9rem;
+  padding: .65em .85em;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font: clamp(1.6rem, 4vw, 2.5rem)/1.9 "Noto Naskh Arabic", "Traditional Arabic", "Geeza Pro", serif;
+}
+.dua-reading { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.dua-reading h3 { margin-bottom: .35rem; font-size: 1rem; color: var(--dua-accent); }
+.dua-reading p { color: var(--text); overflow-wrap: anywhere; }
+.dua-search label { display: block; font-weight: 700; margin-bottom: .4rem; }
+.dua-search input { width: 100%; padding: .55rem .7rem; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+#dua-result { margin-top: .3rem; color: var(--muted); font-size: .87rem; }
+.dua-continuous summary { cursor: pointer; font-weight: 700; }
+@media (max-width: 740px) {
+  .dua-layout, .dua-reading { grid-template-columns: 1fr; }
+  .dua-index { position: static; max-height: none; }
+  .dua-index ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  .masthead, .dua-index, .dua-search, .dua-continuous { display: none; }
+  .dua-layout { display: block; }
+  .dua-card { break-inside: avoid; }
+}
