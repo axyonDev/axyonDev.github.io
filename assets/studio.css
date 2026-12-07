@@ -122,3 +122,13 @@ figcaption { margin-top: .45rem; color: var(--muted); }
 .portfolio-card .actions { margin-top: auto; }
 .portfolio-arrow { margin-inline-start: .6rem; }
 [dir="rtl"] .portfolio-arrow { transform: scaleX(-1); }
+.founder-portrait figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding-block: .55rem;
+}
+.founder-portrait figcaption strong { color: var(--text); }
+.founder-portrait figcaption span { font-size: .91rem; }
