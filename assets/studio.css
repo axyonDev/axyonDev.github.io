@@ -132,3 +132,21 @@ figcaption { margin-top: .45rem; color: var(--muted); }
 }
 .founder-portrait figcaption strong { color: var(--text); }
 .founder-portrait figcaption span { font-size: .91rem; }
+
+/* Shared mobile masthead. With JavaScript disabled, all original links remain visible. */
+.mobile-header-actions { display: none; }
+@media (max-width: 740px) {
+  .mast-inner.mobile-header-ready { padding-block: .55rem; }
+  .mobile-header-ready > .mobile-header-actions { display: flex; gap: .4rem; margin-inline-start: auto; }
+  .mobile-header-button { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: .45rem; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+  .mobile-header-button[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+  .mobile-theme-toggle .sun-icon,
+  :root[data-studio-theme="dark"] .mobile-theme-toggle .moon-icon { display: none; }
+  :root[data-studio-theme="dark"] .mobile-theme-toggle .sun-icon { display: inline; }
+  .mobile-header-ready .desktop-theme-control,
+  .mobile-header-ready[data-menu-open="false"] > :is(nav,.controls) { display: none; }
+  .mobile-header-ready > nav { display: grid; gap: 0; order: 3; padding-block: .3rem; border-block-start: 1px solid var(--line); }
+  .mobile-header-ready > nav a { display: flex; align-items: center; min-height: 44px; padding-inline: .6rem; }
+  .mobile-header-ready > .controls { width: 100%; order: 4; padding-block: .3rem; }
+  .mobile-header-ready > .controls select { min-height: 44px; }
+}
